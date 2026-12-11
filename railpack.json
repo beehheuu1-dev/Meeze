@@ -1,0 +1,7 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "provider": "deno",
+  "deploy": {
+    "startCommand": "deno run --allow-all index.ts"
+  }
+}
