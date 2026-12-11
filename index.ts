@@ -111,7 +111,10 @@ Deno.serve(
   },
   async (request: Request) => {
     if (request.method !== "POST") return new Response(null, { status: 404 });
-
+const secret = Deno.env.get("WEBHOOK_SECRET");
+if (!secret || request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== secret) {
+  return new Response("Forbidden", { status: 403 });
+}
     const { message, my_chat_member }: Update =
       (await request.json().catch(console.error)) ?? {};
 
