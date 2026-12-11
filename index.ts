@@ -10,7 +10,18 @@ import {
   search,
   verifyOtp,
 } from "npm:truecallerjs@2.2.0";
-
+await fetch(
+  `https://api.telegram.org/bot${Deno.env.get("TG_THIS_BOT_TOKEN")}/setWebhook`,
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      url: "https://meeze-production.up.railway.app/",
+      secret_token: Deno.env.get("WEBHOOK_SECRET"),
+      allowed_updates: ["message"]
+    })
+  }
+).then(async r => console.log("Webhook:", await r.text()));
 const SENTRY_DSN = Deno.env.get("SENTRY_DSN");
 
 if (SENTRY_DSN) {
