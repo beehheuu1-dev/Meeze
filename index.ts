@@ -55,7 +55,7 @@ Deno.serve(
     // deno-lint-ignore no-explicit-any
     onError(error: any): Response {
       let message: string | undefined;
-console.error("Error type:", error?.name);
+console.error("Error location:", error?.stack?.split("\n").slice(1, 4).join("\n"));
       // https://github.com/sumithemmadi/truecallerjs/blob/a9259f85d828e0fbe16b6adf6f1142ae6d0d5aa5/src/login.ts#L60C22-L60C43
       if (error.message === "Invalid phone number.") {
         message = error.message;
